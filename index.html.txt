@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday Riya 🎂</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;600&display=swap" rel="stylesheet">
+
+<style>
+body {
+  margin:0;
+  font-family:'Poppins', sans-serif;
+  background: linear-gradient(135deg, #ff9ecf, #ffc0cb);
+  text-align:center;
+  color:white;
+  overflow:hidden;
+}
+
+/* COMMON */
+.hidden{display:none;}
+.container{padding:20px;margin-top:40%;}
+
+/* INTRO */
+#intro h1{
+  font-size:35px;
+  animation: glow 2s infinite alternate;
+}
+@keyframes glow{
+  from{opacity:0.5;}
+  to{opacity:1;}
+}
+
+/* COUNTDOWN */
+#countdown{
+  font-size:70px;
+  margin-top:50%;
+}
+
+/* IMAGE */
+img{
+  width:230px;
+  border-radius:20px;
+  box-shadow:0 10px 30px rgba(0,0,0,0.3);
+}
+
+/* BUTTON */
+.btn{
+  margin-top:20px;
+  padding:12px 25px;
+  background:#ff4d6d;
+  border:none;
+  border-radius:30px;
+  color:white;
+  font-size:18px;
+  cursor:pointer;
+  animation:pulse 1.5s infinite;
+}
+
+@keyframes pulse{
+  0%{transform:scale(1);}
+  50%{transform:scale(1.1);}
+  100%{transform:scale(1);}
+}
+
+/* BALLOONS */
+.balloon{
+  width:25px;height:35px;
+  position:absolute;
+  bottom:-50px;
+  border-radius:50%;
+  animation:float 8s linear infinite;
+}
+@keyframes float{
+  0%{transform:translateY(0);}
+  100%{transform:translateY(-900px);}
+}
+
+/* LETTER */
+.letter{
+  padding:20px;
+  font-size:18px;
+  min-height:200px;
+}
+
+/* CAKE */
+#cake{
+  font-size:80px;
+  cursor:pointer;
+}
+</style>
+</head>
+
+<body>
+
+<!-- INTRO -->
+<div id="intro" class="container">
+  <h1>💖 Hey Riya 💖</h1>
+  <p>Something special for you...</p>
+  <button class="btn" onclick="start()">Start</button>
+</div>
+
+<!-- COUNTDOWN -->
+<div id="countdown" class="hidden">3</div>
+
+<!-- CAKE -->
+<div id="cakePage" class="hidden container">
+  <h1>🎂 Tap to Cut Cake 🎂</h1>
+  <div id="cake" onclick="cutCake()">🎂</div>
+</div>
+
+<!-- MAIN -->
+<div id="main" class="hidden container">
+  <h1>🎉 Happy Birthday Riya 🎉</h1>
+  <img src="riya.jpg">
+  <br>
+  <button class="btn" onclick="showLetter(1)">❤️ Open</button>
+</div>
+
+<!-- LETTERS -->
+<div id="letter1" class="hidden letter"></div>
+<div id="letter2" class="hidden letter"></div>
+<div id="letter3" class="hidden letter"></div>
+
+<audio id="music" src="music.mp3"></audio>
+
+<script>
+
+function start(){
+  document.getElementById("intro").style.display="none";
+  document.getElementById("countdown").classList.remove("hidden");
+  startCountdown();
+}
+
+// COUNTDOWN
+function startCountdown(){
+  let c=3;
+  let cd=document.getElementById("countdown");
+
+  let t=setInterval(()=>{
+    c--;
+    cd.innerText=c;
+    if(c==0){
+      clearInterval(t);
+      cd.style.display="none";
+      document.getElementById("cakePage").classList.remove("hidden");
+      document.getElementById("music").play();
+      balloons();
+    }
+  },1000);
+}
+
+// CAKE CUT
+function cutCake(){
+  document.getElementById("cake").innerText="🍰";
+  setTimeout(()=>{
+    document.getElementById("cakePage").style.display="none";
+    document.getElementById("main").classList.remove("hidden");
+  },1000);
+}
+
+// TEXTS
+const texts=[
+`Dear Riya 💖
+
+Aapko janamdin ki bahut bahut badhai 🎂  
+Aapki simplicity aur kindness sabse alag hai  
+Main dil se aapki respect karta hoon 🙏`,
+
+`Riya 🌸
+
+Apni health ka dhyan rakhna sabse important hai  
+Aap strong ho aur positive ho  
+Kabhi khud ko underestimate mat karna 💫`,
+
+`Riya ⭐
+
+Aapka future bahut bright hai  
+Aap jo chaho wo achieve kar sakti ho  
+Main hamesha aapko motivate karta rahunga 🙏`
+];
+
+// TYPE EFFECT
+function typeText(el,text,i=0){
+  if(i<text.length){
+    el.innerHTML+=text.charAt(i);
+    setTimeout(()=>typeText(el,text,i+1),30);
+  }
+}
+
+// SHOW LETTER
+function showLetter(n){
+  document.querySelectorAll(".container,.letter").forEach(d=>d.classList.add("hidden"));
+
+  let el=document.getElementById("letter"+n);
+  el.innerHTML="";
+  el.classList.remove("hidden");
+
+  typeText(el,texts[n-1]);
+
+  if(n<3){
+    setTimeout(()=>{
+      el.innerHTML+=`<br><br><button class="btn" onclick="showLetter(${n+1})">❤️ Next</button>`;
+    }, texts[n-1].length*30+500);
+  }
+}
+
+// BALLOONS
+function balloons(){
+  for(let i=0;i<25;i++){
+    let b=document.createElement("div");
+    b.className="balloon";
+    b.style.left=Math.random()*100+"%";
+    b.style.background=`hsl(${Math.random()*360},70%,60%)`;
+    document.body.appendChild(b);
+  }
+}
+
+</script>
+
+</body>
+</html>
